@@ -6,7 +6,7 @@ Besides, full API documentation is provided,
 <a href="http://zhreshold.github.io/zupply/" target="_blank">check it now!</a>
 
 ### Contents
-1. Date and Timer
+1. [Date and Timer](https://github.com/ZhreShold/zupply/wiki/Date-and-Timer)
 2. [Logger](#logger)
 3. Filesystem
 4. [Formatter](#formatter)
