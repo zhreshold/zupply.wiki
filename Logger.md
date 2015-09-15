@@ -108,6 +108,15 @@ Sinks are the direct handler of outputs. Sinks control the flow of files, stdout
 
 Each sink has its own level mask for finer control and formatter for message format control.
 
+Currently supported sinks:
+- Simplefile sink: basic file sink, no size limit.
+- Rotatefile sink: have size limit, automatically rewrite and backup if set.
+- Ostream sink: log to c++ streams.
+- Stdout sink: derived from ostream sink, but it's unique standard output.
+- Stderr sink: similar to stdout sink, used for warning/errors.
+
+And asynchronous version of these sinks: TBD. (vc++12 has known bug that will cause deadlock if background thread ends later than main thread, vc14 is good, so I will add these sinks as long as visual studio 2015 become popular).
+
 #### Control the log level for specific sink
 ```c++
 auto sinkPtr = get_sink("simple.txt");
