@@ -110,12 +110,29 @@ Each sink has its own level mask for finer control and formatter for message for
 
 Currently supported sinks:
 - Simplefile sink: basic file sink, no size limit.
+```c++
+auto sinkPtr = log::new_simple_file_sink("filename.log", truncateOrNot); // false to keep old content, true to truncate
+```
 - Rotatefile sink: have size limit, automatically rewrite and backup if set.
+```c++
+auto sinkPtr = log::new_rotate_file_sink("rotate.txt", maxSizeInByte, backupOldFile);
+```
 - Ostream sink: log to c++ streams.
+```c++
+std::ostream oss;
+auto sinkPtr = log::new_ostream_sink(oss, "streamsink1", autoFlushOrNot);
+```
 - Stdout sink: derived from ostream sink, but it's unique standard output.
+```c++
+auto sinkPtr = log::new_stdout_sink();
+```
 - Stderr sink: similar to stdout sink, used for warning/errors.
+```c++
+auto sinkPtr = log::new_stderr_sink();
+```
 
 And asynchronous version of these sinks: TBD. (vc++12 has known bug that will cause deadlock if background thread ends later than main thread, vc14 is good, so I will add these sinks as long as visual studio 2015 become popular).
+
 
 #### Control the log level for specific sink
 ```c++
@@ -159,6 +176,32 @@ or remove it permanently from every logger
 log::drop_sink("nameofsink");
 ```
 
+#### Remove some loggers
+You can remove a logger in storage by this:
+```c++
+log::drop_logger("nameoflogger");
+```
+Or remove all loggers
+```c++
+log::drop_all_loggers();
+```
+
+#### Get the status of all loggers and sinks
+Dump the information to a stream:
+```c++
+log::dump_loggers(std::cout); // dump to cout
+```
+It will print out the current status of every logger
+```
+{
+default: <|DEBUG|INFO|WARN|ERROR|FATAL|>
+{
+StdoutSink->stdout <|DEBUG|INFO|>
+StderrSink->stderr <|WARN|ERROR|FATAL|>
+SimpleFileSink->log.txt <|DEBUG|INFO|WARN|ERROR|FATAL|>
+}
+}
+```
 #### Console(stdout and stderr)
 By default, stdout and stderr sinks are added to loggers. One can detach it as normal one:
 ```c++
@@ -217,7 +260,7 @@ ostreamsink1.type = ostream
 After config_from_file(), all the changes will take effect at runtime.
 
 #####Some notes:
-- Hierarchical "[a]\n[b]\n[c] is equivalent to a.b.c. So you can use global.levels = xxx instead of [global] levels = xxx
+- Hierarchical "[a]\n[b]\n[c] is equivalent to a.b.c. So you can use global.levels = xxx instead of [global] levels = xxx (Check zupply config parser for more details)
 - Specific config will overwrite global setting if set, otherwise they have default values
 - In the previous example, ostreamsink1 is not used by any logger, but it is actually stored, one can get_sink("ostreamsink1") later and the settings are kept.
 - If you use some sink in "sink_list" somewhere, you must specify it in [sinks] section, otherwise program will throw an exception because it doesn't have enough information.
@@ -259,4 +302,20 @@ The more you use it, the stronger feeling you have that basic fprintf() or iostr
 #### Design
 ![diagram](https://cloud.githubusercontent.com/assets/3307514/9865382/41de087c-5b0a-11e5-95a0-87dbda9da73d.jpg)
 So, the figure shows the basic structure of the logging system. 
-To be continued...
+
+So what should we expect from this structure:
+- User log messages from different threads, which is common in multi-threaded program.
+- We have a logger storage to store multiple loggers, one can retrieve them by get_logger("name").
+- Each logger may have multiple sinks which directly control the I/O streams and files.
+- Multiple loggers may link to the same sink, for example, if you want all loggers show message on console, they should all linked to stdout and stderr.
+- Loggers could reject certain levels of messages.
+- Sinks have independent levels for finer control of levels.
+- Each sink have its own formatter for the final message.
+- All sinks(synchronized/async) are derived from a common interface(polymorphism), so loggers have unified control over them.
+
+#### Asynchronous sink
+Synchronous sinks use mutex to avoid corrupted output. It's not the biggest problem. In fact, using synchronous sinks require each thread to wait for the I/O operation, which is relatively slow.
+
+Alternatively, use a async sink, which has a lock-free queue to store messages, and a background thread to "dump" the message to iostreams. The front-end thread just throw their logs into the queue, and go ahead, leave the background worker to finish its job. It is considered a partial wait-free mechanism, cause "wait" did occur when the queue is full if the worker can't catch up with tons of logs inserted into the buffer.
+
+When logging thousands of message per second to screen, you will notice the performance gap between sync/async sinks. In other situations, they won't make too much difference.
