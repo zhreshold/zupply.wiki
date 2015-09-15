@@ -1,5 +1,5 @@
 ## Quick start to logging
-##### First log
+#### First log
 ```c++
 #include "zupply.hpp" // as usual, include the header
 using namespace zz;
@@ -10,29 +10,56 @@ int main(int argc, char** argv)
     logger->info("Welcome to zupply logger!");
 }
 ```
-##### Output
+#### Output
 ```
 [15/09/14 19:26:56.983][T129][default][INFO] Welcome to zupply logger!
 ```
 
-##### Log more in one line
+#### Log more in one line
 Loggers support three logging styles for convenience.
 
-1. c++ stream style
+*  c++ stream style
 ```c++
-logger->info() << 1 << ". This is " << "c++ stream style" << "chained log. " << "support not only strings.";
+logger->info() << "This is " << "style " << 1;
 ```
+```
+[15-09-14 20:35:32.443][T1][default][INFO] This is style 1
 ```
 
-```
-
+* c++ stream style variant 
 ```c++
-// c++ stream style variant
-logger->debug(2) << ". This is a variant style" << " you can chain lots of stuff " << 2.333 << " directly";
-// python style
-logger->info("{}. Python style need a format string. For example: {}, {}, {}", 3, -0.5, 999, "{} specifier is used as placeholder");
+logger->info("This is ") << "style " << 2;
+```
+```
+[15-09-14 20:35:32.443][T1][default][INFO] This is style 2
 ```
 
+* python style
+```c++
+logger->info("Style {}, python style formatter. With placeholder {}, {}", 3, 2.33f, -1.2f);
+```
+```
+[15-09-14 20:35:32.443][T1][default][INFO] Style 3, python style formatter. With placeholder 2.33, -1.2
+```
+##### Note
+- You can chain(<<) or format({}) any type as long as [std::stringstream](http://www.cplusplus.com/reference/ostream/ostream/operator%3C%3C/) support << it. 
+- Logger will take care of new line characters, so don't bother add one by hand(life saver!).
+
+#### Control importance levels
+Zupply logger support six logging levels which is sufficient for most scenarios:
+- *trace*: verbose information that is useful but may slow down execution or messy.
+- *debug*: debug information
+- *info*: normal message
+- *warn*: detected warning information, but program could continue
+- *error*: error detected, but allowed to continue
+- *fatal*: fatal error, need to abort program
+##### For example
+```c++
+logger->warn("Some warning here");
+logger->info("Normal info");
+logger->debug("By default, debug msg appear in debug mode only");
+logger->trace("By default, trace msg will not be logged");
+```
 
 
 ## Story behind the logging module
@@ -54,5 +81,6 @@ The more you use it, the stronger feeling you have that basic fprintf() or iostr
 - *Always available*. Treat loggers as resources, when you need it, go get it.
 - *Flexible*. We can have multiple loggers 
 - *Thread-safe*. Either using lock or lock-free mechanics to synchronize among threads.
+- *Concrete*. Fulfill the useful functions only, ignore those complicated features, keep it light-weight.
 
 #### Design
