@@ -1,4 +1,6 @@
 ## Filesystem utility functions
+Filesystem functions are temporary workaround since boost::filesystem is only a proposal to c++11.
+
 I put filesystem related stuff in two sub-namespaces, zz::os, zz::fs.
 
 The rationale behind that is to separate OS dependent codes and higher abstract codes. 
