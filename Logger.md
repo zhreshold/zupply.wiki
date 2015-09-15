@@ -109,11 +109,11 @@ Sinks are the direct handler of outputs. Sinks control the flow of files, stdout
 Each sink has its own level mask for finer control and formatter for message format control.
 
 Currently supported sinks:
-- Simplefile sink: basic file sink, no size limit.
+- Simplefile sink: basic file sink, no size limit. **Filename is the name of the logger**.
 ```c++
 auto sinkPtr = log::new_simple_file_sink("filename.log", truncateOrNot); // false to keep old content, true to truncate
 ```
-- Rotatefile sink: have size limit, automatically rewrite and backup if set.
+- Rotatefile sink: have size limit, automatically rewrite and backup if set. **Filename is the name of the logger**.
 ```c++
 auto sinkPtr = log::new_rotate_file_sink("rotate.txt", maxSizeInByte, backupOldFile);
 ```
@@ -174,6 +174,10 @@ logger->detach_sink("nameofsink");
 or remove it permanently from every logger
 ```
 log::drop_sink("nameofsink");
+```
+Remove all sinks in one logger:
+```c++
+logger->detach_all_sinks();
 ```
 
 #### Remove some loggers
@@ -241,28 +245,26 @@ default.levels = error fatal # default logger only shows error and fatal msg
 default.sink_list = rotatefile1 # default logger only log to rotatefile1
 
 myownlogger.levels = debug trace info
-myownlogger.sink_list = rotatefile1
+myownlogger.sink_list = simplefile1
 
 [sinks]
 # here we specify the sinks
-simplefile1.filename = "simple.txt" # filename required
+simplefile1.filename = simple.txt # filename required
 simplefile1.type = simplefile # type required
 simplefile1.format = [%datetime] %msg # control its own format
 
-# inner section
-[rotatefile1]
-filename = "rotate.log"
-type = rotatefile
+rotatefile1.filename = rotate.log
+rotatefile1.type = rotatefile
 
-ostreamsink1.filename = "ostreamsink1"
-ostreamsink1.type = ostream
+simplefile2.filename = "simple_not_used.txt"
+simplefile2.type = simplefile
 ```
 After config_from_file(), all the changes will take effect at runtime.
 
 #####Some notes:
 - Hierarchical "[a]\n[b]\n[c] is equivalent to a.b.c. So you can use global.levels = xxx instead of [global] levels = xxx (Check zupply config parser for more details)
 - Specific config will overwrite global setting if set, otherwise they have default values
-- In the previous example, ostreamsink1 is not used by any logger, but it is actually stored, one can get_sink("ostreamsink1") later and the settings are kept.
+- In the previous example, simplefilesink2 is not used by any logger, but it is actually stored, one can get_sink("simple_not_used.txt") later and the settings are kept.
 - If you use some sink in "sink_list" somewhere, you must specify it in [sinks] section, otherwise program will throw an exception because it doesn't have enough information.
 
 #### I hate external file, how?
