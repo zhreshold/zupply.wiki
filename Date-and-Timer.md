@@ -1,8 +1,3 @@
-##Date and timer utility classes.
-namespace zz::time::
-
-
-
 ### DateTime
 **zz::time::DateTime** class is used for calendar events, such as year, month, week, hour, minute, etc...
 
@@ -49,6 +44,8 @@ Please check <a href="http://en.cppreference.com/w/cpp/io/manip/put_time" target
 |    %S   | writes second as a decimal number (range [00,60])               |
 |   ...   | many more options, check [std::put_time](#http://en.cppreference.com/w/cpp/io/manip/put_time) documentation|
 |   %%    | use %% to skip %                                                |
+
+***
 
 ### Timer
 **zz::time::Timer** class is high resolution timer mainly used for measuring elapsed time.
