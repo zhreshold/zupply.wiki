@@ -20,6 +20,7 @@ zz::cfg::argParser parser;
 ```
 #### Add option for help information
 ```c++
+// note that short key is a char, long key is a std::string
 parser.add_opt_help('h', "help"); // use -h or --help
 ```
 #### Add version info
@@ -31,8 +32,8 @@ parser.add_opt_version('v', "version", "0.1"); // use -v or --version
 ```c++
 bool flag;
 parser.add_opt_flag('f', "flag", "this is a flag option", &flag);
+// If you specify "-f" or "--flag" in arguments, the bool flag will be set to true, otherwise flag == false.
 ```
-##### If you specify "-f" or "--flag" in arguments, the bool flag will be set to true, otherwise flag == false.
 
 #### Add simple value option
 ```c++
@@ -42,7 +43,9 @@ double d;
 parser.add_opt_value('d', "double", d, 0.0, "set double value of d", "DOUBLE");
 // vector is also supported
 std::vector<double> vd;
+// let the option take at most 4 arguments and store them in vd
 parser.add_opt_value(-1, "vector", vd, std::vector<double>(), "load a vector").set_max(4);
+// use -1 to ignore short key, use "" to ignore long key
 ```
 
 #### Parse arguments
@@ -50,6 +53,27 @@ parser.add_opt_value(-1, "vector", vd, std::vector<double>(), "load a vector").s
 parser.parse(argc, argv);  //done
 // now you can use flag, i, d, vd variables.
 ````
+
+#### Retrieve the options
+- If you specified the destination like i/d/vd, they are automatically set after parse, you are good to go. (This is the recommended way, it requires you to set default value and do the right things for you)
+- A second option is to retrieve by key, either short key or long key:
+```c++
+// get count of option
+std::cout << parser.count("longkey") << std::endl;
+// get the value
+std::cout << parser["filename"].str() << std::endl;
+std::cout << parser['a'].load<bool>() << std::endl;
+```
+- Another way to do it is to store the option after adding it, this is useful when you adding a placeholder option with no keys assgined:
+```c++
+auto option1 = parser.add_opt_value(-1, "").set_help("filename, placeholder");
+...
+// get count
+std::cout << option1.get_count() << std::endl;
+// get value
+std::cout << option1.get_value() << std::endl;
+...
+```
 
 #### Try input some arguments
 Compile and test
@@ -68,18 +92,25 @@ Compile and test
 #### Print help information:
 ```c++
 std::cout << parser.get_help() << std::endl;
+// if you have specified the option for help like: parser.add_opt_help('h', "help"); // use -h or --help
+// then you can trigger it by calling -h/--help in arguments
 ```
 ```
-Usage: test
-  version: 0.1
+Usage: test.exe  [-hf] -i=<INT> [-d <DOUBLE>] [--vector <DVEC> {<DVEC>}...]
+<file> <file> [--custom]
+  This is a demo argument parser
 
-  -h, --help                print this help and exit
-  -v, --version             print version and exit
-  -f, --flag                this is a flag option
+  Required options:
   -i, --integer=INT         set integer value of i(default: -1)
+  <file>                    input filename(default: input_filename)
+
+  Optional options:
+  -h, --help                print this help and exit
+  -f, --flag                this is a flag option
   -d, --double=DOUBLE       set double value of d(default: 0)
-  --vector                  load a vector
-  --custom                  custom option
+  --vector=DVEC             load a vector(default: 0.1 0.2 )
+  <file>                    output filename(default: output_filename)
+  --custom                  custom option, print msg
 ```
 
 #### Get error in parsing process
