@@ -6,6 +6,8 @@ Integrating header-only libraries is so relaxing. It is a life saver on windows,
 
 For *nix systems, header only libraries are still easier to use than those who need pre-compilation.
 
+That is to say, for light-weight libraries, I have a strong preference to choose header only libraries over those who have to compile and link externally, though header only means compiling every single time which takes time. I choose portability rather than compilation time.
+
 #### Why single file library
 One more step of header-only, now you can drag-and-drop this file into your project, how hard can it be??
 
