@@ -94,6 +94,6 @@ v.str() = "0.123";
 double value = v.load<double>(); // value ~= 0.123
 ```
 - Value.str() is stored string, you can always get it without conversion
-- Value.load<type>() will return type, if failed due to some reason, it will throw.
+- Value.load\<type\>() will return type, if failed due to some reason, it will throw.
 - Value.load(dst) will put the converted value into dst, again, it fail, throw.
 - Value support loading a vector of values, as shown in the example.
