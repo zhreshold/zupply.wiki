@@ -11,6 +11,11 @@
 - Long option start with '--', any length
 - Short option start with '-', support single character only
 
+## How does it look?
+The font on Ubuntu is not my taste, but whatever, just show you the animation first:
+
+![Animation](https://cloud.githubusercontent.com/assets/3307514/11137211/5a56a632-896a-11e5-8ce3-839df969e427.gif)
+
 
 ## Start with an argument parser
 ```c++
