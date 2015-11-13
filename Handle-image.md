@@ -46,6 +46,11 @@ imghdr.save("hdr_out.hdr");
 - [ImageHdr](http://zhreshold.github.io/zupply/classzz_1_1_image_hdr.html)
 
 ### Design notes
+#### Image storage
+- Channel order: RGB(A) by default
+- Row major order
+
+The channels are interleaved 1-D array in memory, i.e., the data in memory should look like this: r(0, 0)g(0, 0)b(0, 0)r(0, 1)g(0, 1)b(0, 1)...
 
 #### Copy-on-write
 To avoid expensive copy operation, and to avoid error-prone explicit use of shallow and deep copy([why .clone() is not a perfect solution](http://stackoverflow.com/questions/13713625/is-cvmat-class-flawed-by-design)), Image class use [copy-on-write](http://stackoverflow.com/questions/628938/what-is-copy-on-write) strategy.
