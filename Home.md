@@ -12,6 +12,8 @@ Besides, full API documentation is provided,
 4. [Format](https://github.com/ZhreShold/zupply/wiki/Format)
 5. [Argument Parser](https://github.com/ZhreShold/zupply/wiki/Argument-Parser)
 6. [Config Parser](https://github.com/ZhreShold/zupply/wiki/Configuration-file-parser)
+7. [Progress bar](https://github.com/ZhreShold/zupply/wiki/Progress-Bar)
+8. [Image handler](https://github.com/ZhreShold/zupply/wiki/Handle-image)
 
 
 ### Side-notes
