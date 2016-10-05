@@ -71,8 +71,9 @@ std::cout << parser['a'].load<bool>() << std::endl;
 ```
 - Another way to do it is to store the option after adding it, this is useful when you adding a placeholder option with no keys assgined:
 ```c++
-auto option1 = parser.add_opt_value(-1, "").set_help("filename, placeholder");
+auto option1 = parser.add_opt(-1, "").set_help("filename, placeholder");
 ...
+// after parse
 // get count
 std::cout << option1.get_count() << std::endl;
 // get value
