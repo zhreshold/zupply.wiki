@@ -4,7 +4,7 @@
 - Date support local time zone and UTC time zone.
 - Date::to_string() function support various formats.
 
-##### Example code
+#### Example code
 ```c++
 // show current date in local time zone
 time::DateTime date;
@@ -21,7 +21,7 @@ std::cout << "With format '%m/%d %a Hour:%H, Min:%M, Second:%S': " << str << std
 str = date.to_string("%c");
 std::cout << "With format %c(standard, locale dependent): " << str << std::endl;
 ```
-#####Output:
+#### Output:
 ```
 Local time(Pacific): 15-09-14 16:10:37.255
 UTC time: 15-09-14 23:10:37.255
@@ -29,7 +29,7 @@ Call UTC directly: 15-09-14 23:10:37.255
 With format '%m/%d %a Hour:%H, Min:%M, Second:%S': 09/14 Mon Hour:23, Min:10, Second:37
 With format %c(standard, locale dependent): 09/14/15 23:10:37
 ```
-##### Supported format specifier 
+#### Supported format specifier 
 Please check <a href="http://en.cppreference.com/w/cpp/io/manip/put_time" target="_blank">std::put_time documentation</a> for more specifiers.
 
 |Specifier|       Description      |
@@ -53,7 +53,7 @@ Please check <a href="http://en.cppreference.com/w/cpp/io/manip/put_time" target
 - Timer support various quantization level, from nanosecond to second.
 - Timer also support double precision in nanosecond resolution(System dependent).
 
-##### Example Code
+#### Example Code
 ```c++
 // create a timer before time consuming function
 time::Timer t;
@@ -78,7 +78,7 @@ t.resume();	// resume timer recording
 zz::time::sleep(500);
 std::cout << "After sleep for 0.5 sec: " << t.elapsed_sec_double() << std::endl;
 ```
-#####Output
+#### Output
 ```
 func1 elapsed time: [46 ms]
 func2 elapsed time: [46857 us]
@@ -89,7 +89,7 @@ nsec: 46857700
 sec in double: 0.0468577
 After sleep for 0.5 sec: 0.562546
 ```
-##### Supported format specifier 
+#### Supported format specifier 
 |Specifier|       Description      |
 |---------|------------------------|
 |  %sec  | quantize in second resolution|
